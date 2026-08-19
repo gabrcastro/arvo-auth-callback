@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Arvo — Como dividir seu orçamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #121110;
+    --bg-raise: #1b1917;
+    --bg-card: #1f1d1a;
+    --hair: #322f2a;
+    --text: #f4f0e8;
+    --text-dim: #a49c8e;
+    --text-faint: #706a5f;
+    --sage: #93b48a;
+    --sage-dim: #5f7658;
+    --amber: #d9a35a;
+    --rose: #c17a63;
+    --sky: #7fa3ad;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection{ background: var(--sage-dim); color: var(--text); }
+
+  .wrap{
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  a{ color: var(--sage); text-decoration: none; }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding: 96px 0 64px;
+    border-bottom: 1px solid var(--hair);
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute;
+    top: -180px; right: -160px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, rgba(147,180,138,0.16), transparent 70%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'Inter'; font-weight:600; font-size: 12.5px;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 22px;
+    display:flex; align-items:center; gap: 10px;
+  }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background: var(--sage); }
+
+  h1.title{
+    font-family:'Fraunces', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(40px, 8vw, 64px);
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    max-width: 11ch;
+  }
+
+  p.lede{
+    margin-top: 26px;
+    font-size: 18px;
+    color: var(--text-dim);
+    max-width: 46ch;
+  }
+
+  /* ---------- BREAKDOWN BAR (signature element) ---------- */
+  .bar-section{ padding: 56px 0 8px; }
+  .bar-label-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom: 14px;
+  }
+  .bar-label-row .h{
+    font-family:'Inter'; font-weight:600; font-size: 12.5px;
+    letter-spacing:.1em; text-transform:uppercase; color: var(--text-faint);
+  }
+  .breakdown-bar{
+    display:flex; width:100%; height: 46px; border-radius: 10px; overflow:hidden;
+    border: 1px solid var(--hair);
+  }
+  .breakdown-bar .seg{
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Inter'; font-weight:700; font-size: 12px;
+    color: rgba(18,17,16,0.78);
+    transition: filter .2s ease;
+  }
+  .breakdown-bar .seg:hover{ filter: brightness(1.12); }
+  .legend{
+    display:flex; flex-wrap:wrap; gap: 18px 22px;
+    margin-top: 18px;
+  }
+  .legend .item{ display:flex; align-items:center; gap:8px; font-size: 13.5px; color: var(--text-dim); }
+  .legend .sw{ width:10px; height:10px; border-radius:3px; flex-shrink:0; }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding: 64px 0; border-bottom: 1px solid var(--hair); }
+  section:last-of-type{ border-bottom: none; }
+
+  .section-head{ margin-bottom: 36px; }
+  .section-eyebrow{
+    font-family:'Inter'; font-weight:600; font-size: 12.5px;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 10px;
+  }
+  h2.section-title{
+    font-family:'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(26px, 4vw, 32px);
+    color: var(--text);
+    max-width: 24ch;
+  }
+  .section-sub{ margin-top: 14px; color: var(--text-dim); font-size: 16px; max-width: 58ch; }
+
+  /* ---------- CATEGORY CARDS ---------- */
+  .cat{
+    padding: 32px 0;
+    border-top: 1px solid var(--hair);
+    display:grid;
+    grid-template-columns: 108px 1fr;
+    gap: 28px;
+  }
+  .cat:first-of-type{ border-top: none; padding-top: 8px; }
+
+  .cat .pct{
+    font-family:'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 52px;
+    line-height: 1;
+    color: var(--cat-color, var(--sage));
+  }
+  .cat .pct sup{ font-size: 22px; top: -0.9em; }
+  .cat .pct-label{
+    display:block;
+    font-family:'Inter'; font-weight:600; font-size: 10.5px;
+    letter-spacing:.08em; text-transform:uppercase;
+    color: var(--text-faint);
+    margin-top: 6px;
+  }
+
+  .cat h3{
+    font-family:'Fraunces', serif;
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .cat .what{ color: var(--text-dim); font-size: 15px; margin-bottom: 16px; }
+
+  .cat .block{ margin-top: 16px; }
+  .cat .block-label{
+    font-family:'Inter'; font-weight:600; font-size: 11px;
+    letter-spacing:.08em; text-transform:uppercase;
+    color: var(--cat-color, var(--sage));
+    margin-bottom: 8px;
+  }
+  .cat .block p{ color: var(--text-dim); font-size: 15px; }
+  .cat ul{ list-style:none; }
+  .cat ul li{
+    color: var(--text-dim); font-size: 15px;
+    padding-left: 18px; position:relative; margin-bottom: 6px;
+  }
+  .cat ul li::before{
+    content:"–"; position:absolute; left:0; color: var(--text-faint);
+  }
+
+  /* ---------- PRESET TABLE ---------- */
+  .preset-table{ width:100%; border-collapse: collapse; margin-top: 8px; }
+  .preset-table th{
+    text-align:left; font-family:'Inter'; font-weight:600;
+    font-size: 11px; letter-spacing:.08em; text-transform:uppercase;
+    color: var(--text-faint); padding: 0 0 12px; border-bottom: 1px solid var(--hair);
+  }
+  .preset-table td{
+    padding: 14px 0; border-bottom: 1px solid var(--hair);
+    font-size: 15.5px; color: var(--text);
+  }
+  .preset-table td.num{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+    color: var(--sage); font-size: 18px;
+  }
+  .preset-table tr:last-child td{ border-bottom:none; }
+
+  .why-list{ margin-top: 40px; display:flex; flex-direction:column; gap: 22px; }
+  .why-item{ display:grid; grid-template-columns: 120px 1fr; gap: 20px; }
+  .why-item .cat-name{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+    color: var(--text); font-size: 16px; padding-top: 2px;
+  }
+  .why-item p{ color: var(--text-dim); font-size: 15px; }
+
+  /* ---------- CALLOUT ---------- */
+  .callout{
+    background: var(--bg-card);
+    border: 1px solid var(--hair);
+    border-left: 3px solid var(--amber);
+    border-radius: 8px;
+    padding: 26px 28px;
+    margin-top: 8px;
+  }
+  .callout .callout-label{
+    font-family:'Inter'; font-weight:700; font-size: 11px;
+    letter-spacing:.08em; text-transform:uppercase;
+    color: var(--amber); margin-bottom: 10px;
+  }
+  .callout p{ color: var(--text-dim); font-size: 15.5px; }
+  .callout p + p{ margin-top: 12px; }
+  .callout strong{ color: var(--text); font-weight: 600; }
+
+  .flex-points{ margin-top: 28px; display:flex; flex-direction:column; gap:16px; }
+  .flex-points .pt{ display:flex; gap:14px; }
+  .flex-points .pt .n{
+    font-family:'Fraunces', serif; font-style:italic; color: var(--sage);
+    font-size: 15px; flex-shrink:0; width: 20px;
+  }
+  .flex-points .pt p{ color: var(--text-dim); font-size: 15.5px; }
+  .flex-points .pt strong{ color: var(--text); }
+
+  .close-line{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+    font-size: 21px; color: var(--text); line-height:1.5;
+    margin-top: 30px; max-width: 42ch;
+  }
+
+  footer{
+    padding: 48px 0 80px;
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+  footer .word{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:600;
+    font-size: 20px; color: var(--text);
+  }
+  footer .tag{ font-size: 13px; color: var(--text-faint); }
+
+  @media (max-width: 560px){
+    .cat{ grid-template-columns: 1fr; gap: 10px; }
+    .cat .pct{ font-size: 40px; }
+    .why-item{ grid-template-columns: 1fr; gap: 6px; }
+    header.hero{ padding: 64px 0 44px; }
+    section{ padding: 48px 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow"><span class="dot"></span>Recurso de ajuda · Arvo</div>
+    <h1 class="title">Como dividir seu orçamento</h1>
+    <p class="lede">Seis categorias, um objetivo: dar intenção para onde o seu dinheiro vai — sem sufocar sua vida no caminho.</p>
+  </header>
+
+  <div class="bar-section">
+    <div class="bar-label-row">
+      <span class="h">Padrão sugerido pelo Arvo</span>
+      <span class="h">100%</span>
+    </div>
+    <div class="breakdown-bar">
+      <div class="seg" style="width:30%; background:#93b48a;">30%</div>
+      <div class="seg" style="width:25%; background:#7fa3ad;">25%</div>
+      <div class="seg" style="width:15%; background:#d9a35a;">15%</div>
+      <div class="seg" style="width:15%; background:#c17a63;">15%</div>
+      <div class="seg" style="width:10%; background:#b6a0d6;">10%</div>
+      <div class="seg" style="width:5%; background:#706a5f; color:#f4f0e8;">5%</div>
+    </div>
+    <div class="legend">
+      <div class="item"><span class="sw" style="background:#93b48a"></span>Custos Fixos</div>
+      <div class="item"><span class="sw" style="background:#7fa3ad"></span>Liberdade Financeira</div>
+      <div class="item"><span class="sw" style="background:#d9a35a"></span>Conforto</div>
+      <div class="item"><span class="sw" style="background:#c17a63"></span>Prazeres</div>
+      <div class="item"><span class="sw" style="background:#b6a0d6"></span>Metas</div>
+      <div class="item"><span class="sw" style="background:#706a5f"></span>Conhecimento</div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section id="categorias">
+    <div class="section-head">
+      <div class="section-eyebrow">01 — As categorias</div>
+      <h2 class="section-title">O que cada fatia representa</h2>
+      <p class="section-sub">Cada categoria tem uma faixa saudável de referência. Ultrapassar — ou ficar muito abaixo — costuma ser um sinal, não um veredito.</p>
+    </div>
+
+    <div class="cat" style="--cat-color:#93b48a;">
+      <div>
+        <span class="pct">40<sup>%</sup></span>
+        <span class="pct-label">Teto de atenção</span>
+      </div>
+      <div>
+        <h3>Custos Fixos</h3>
+        <p class="what">Aluguel ou financiamento, condomínio, água, luz, internet, plano de saúde, mensalidades, seguros.</p>
+        <div class="block">
+          <div class="block-label">Por que o limite importa</div>
+          <p>É a fatia mais difícil de reduzir rápido — depende de contratos e decisões estruturais, não de vontade no dia a dia. Quando cresce demais, compromete a liberdade de decisão em tudo o mais.</p>
+        </div>
+        <div class="block">
+          <div class="block-label">Sinais de alerta</div>
+          <ul>
+            <li>Sensação de que "não sobra nada", mesmo sem gastos extras</li>
+            <li>Qualquer imprevisto já desequilibra o mês</li>
+            <li>Dependência do próximo salário pra fechar as contas</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat" style="--cat-color:#7fa3ad;">
+      <div>
+        <span class="pct">20<sup>%</sup></span>
+        <span class="pct-label">Mínimo recomendado</span>
+      </div>
+      <div>
+        <h3>Liberdade Financeira</h3>
+        <p class="what">Investimentos, previdência, reserva para independência financeira — o dinheiro que trabalha por você.</p>
+        <div class="block">
+          <div class="block-label">Por que o limite importa</div>
+          <p>Aqui o risco é o oposto: destinar de menos. Investir só o que "sobra" raramente funciona. O ideal é tratar o aporte como prioridade, pago antes do resto.</p>
+        </div>
+        <div class="block">
+          <div class="block-label">Sinais de alerta</div>
+          <ul>
+            <li>Investir de forma irregular, só quando sobra</li>
+            <li>Nunca aumentar o percentual mesmo com renda maior</li>
+            <li>Resgatar investimentos com frequência</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat" style="--cat-color:#d9a35a;">
+      <div>
+        <span class="pct">15<sup>%</sup></span>
+        <span class="pct-label">Faixa saudável</span>
+      </div>
+      <div>
+        <h3>Conforto</h3>
+        <p class="what">Conveniências que economizam tempo ou melhoram o dia a dia — sem serem essenciais.</p>
+        <div class="block">
+          <div class="block-label">Por que o limite importa</div>
+          <p>Cresce devagar e sem alarde: cada gasto parece pequeno e justificável, mas a soma compete com investimento sem o usuário perceber.</p>
+        </div>
+        <div class="block">
+          <div class="block-label">Sinais de alerta</div>
+          <ul>
+            <li>Somar as "pequenas conveniências" e se surpreender com o total</li>
+            <li>Padrão de conforto subindo no mesmo ritmo da renda</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat" style="--cat-color:#c17a63;">
+      <div>
+        <span class="pct">10<sup>%</sup></span>
+        <span class="pct-label">Faixa saudável</span>
+      </div>
+      <div>
+        <h3>Prazeres</h3>
+        <p class="what">Restaurantes, streaming, hobbies, saídas — prazer no presente, sem necessidade prática.</p>
+        <div class="block">
+          <div class="block-label">Por que o limite importa</div>
+          <p>Cortar por completo não é sustentável — a pessoa tende a estourar depois. Mas sem limite, é a categoria que mais cresce por impulso.</p>
+        </div>
+        <div class="block">
+          <div class="block-label">Sinais de alerta</div>
+          <ul>
+            <li>Gasto recorrente por impulso, não por prazer planejado</li>
+            <li>Usar prazer como válvula de escape emocional pra gastar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat" style="--cat-color:#b6a0d6;">
+      <div>
+        <span class="pct">10<sup>%</sup></span>
+        <span class="pct-label">Faixa saudável</span>
+      </div>
+      <div>
+        <h3>Metas</h3>
+        <p class="what">Viagem, troca de carro, entrada de imóvel, reserva de emergência — objetivos com prazo definido.</p>
+        <div class="block">
+          <div class="block-label">Por que o limite importa</div>
+          <p>Misturar meta com Liberdade Financeira é comum — e atrapalha os dois planos. Separar dá clareza de quanto falta pra cada objetivo.</p>
+        </div>
+        <div class="block">
+          <div class="block-label">Sinais de alerta</div>
+          <ul>
+            <li>Usar o dinheiro de longo prazo pra cobrir metas de curto prazo</li>
+            <li>Não ter nenhuma reserva de emergência entre as metas</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat" style="--cat-color:#a49c8e;">
+      <div>
+        <span class="pct">7<sup>%</sup></span>
+        <span class="pct-label">Faixa saudável</span>
+      </div>
+      <div>
+        <h3>Conhecimento</h3>
+        <p class="what">Cursos, livros, workshops, certificações — investimento na sua capacidade de gerar renda.</p>
+        <div class="block">
+          <div class="block-label">Por que o limite importa</div>
+          <p>É dos poucos gastos que pode se pagar de volta — mas por isso é fácil justificar excesso sem retorno real. O cuidado é garantir aplicação prática.</p>
+        </div>
+        <div class="block">
+          <div class="block-label">Sinais de alerta</div>
+          <ul>
+            <li>Comprar cursos/livros e não concluir ou aplicar</li>
+            <li>Nunca destinar nada aqui, travando o crescimento de renda</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESET -->
+  <section id="padrao">
+    <div class="section-head">
+      <div class="section-eyebrow">02 — O padrão Arvo</div>
+      <h2 class="section-title">Por que começamos com essa divisão</h2>
+      <p class="section-sub">Ao configurar seu orçamento pela primeira vez, o Arvo sugere este ponto de partida — pensado para reduzir a fricção de decidir do zero.</p>
+    </div>
+
+    <table class="preset-table">
+      <thead>
+        <tr><th>Categoria</th><th>Padrão Arvo</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Custos Fixos</td><td class="num">30%</td></tr>
+        <tr><td>Liberdade Financeira</td><td class="num">25%</td></tr>
+        <tr><td>Conforto</td><td class="num">15%</td></tr>
+        <tr><td>Prazeres</td><td class="num">15%</td></tr>
+        <tr><td>Metas</td><td class="num">10%</td></tr>
+        <tr><td>Conhecimento</td><td class="num">5%</td></tr>
+      </tbody>
+    </table>
+
+    <div class="why-list">
+      <div class="why-item">
+        <div class="cat-name">Custos Fixos, 30%</div>
+        <p>Mais conservador que o teto de atenção de 40% — quanto menor essa fatia, mais folga sobra pro resto. É mais fácil ela crescer sozinha com o tempo do que reduzi-la depois.</p>
+      </div>
+      <div class="why-item">
+        <div class="cat-name">Liberdade Financeira, 25%</div>
+        <p>Acima do mínimo de 20%: o padrão já trata o investimento como prioridade desde o início, não como algo pra aumentar depois.</p>
+      </div>
+      <div class="why-item">
+        <div class="cat-name">Conforto e Prazeres, 15% cada</div>
+        <p>Empatadas de propósito, pra nenhuma dominar a outra — uma cresce silenciosa, a outra é mais visível, e juntas competem pelo mesmo espaço.</p>
+      </div>
+      <div class="why-item">
+        <div class="cat-name">Metas, 10%</div>
+        <p>Suficiente pra progresso real em objetivos de curto/médio prazo, sem competir de forma significativa com a Liberdade Financeira.</p>
+      </div>
+      <div class="why-item">
+        <div class="cat-name">Conhecimento, 5%</div>
+        <p>O menor percentual — não por ser menos importante, mas porque o retorno costuma vir em blocos, não em gasto contínuo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLEXIBILITY -->
+  <section id="flexibilidade">
+    <div class="section-head">
+      <div class="section-eyebrow">03 — Sua realidade</div>
+      <h2 class="section-title">O padrão é uma recomendação, não uma regra</h2>
+    </div>
+
+    <p class="section-sub" style="margin-top:-14px; margin-bottom: 28px;">
+      A recomendação do Arvo tem um foco específico: <strong style="color:var(--text)">crescimento de patrimônio no longo prazo</strong>. É um horizonte, não uma cobrança.
+    </p>
+
+    <div class="callout">
+      <div class="callout-label">Isso não é um erro</div>
+      <p>Muitos usuários vivem uma realidade diferente: moradia cara, financiamentos assumidos em outro momento, uma família maior pra sustentar. Nesses casos, é comum Custos Fixos passar de 40% e chegar a 60%, 70% ou mais — reduzindo naturalmente o espaço das outras categorias.</p>
+      <p><strong>Isso significa que, agora, a prioridade é outra:</strong> manter a estrutura básica de vida funcionando. E tudo bem.</p>
+    </div>
+
+    <div class="flex-points">
+      <div class="pt"><span class="n">—</span><p><strong>Ajustar os percentuais é normal.</strong> O app deve refletir a sua realidade, não o contrário.</p></div>
+      <div class="pt"><span class="n">—</span><p><strong>A recomendação dá um horizonte,</strong> mostrando o que ajudaria a acelerar o crescimento de patrimônio quando for possível.</p></div>
+      <div class="pt"><span class="n">—</span><p><strong>Reduzir Custos Fixos é decisão de médio/longo prazo.</strong> Operar fora da faixa por um tempo não é problema, desde que seja consciente.</p></div>
+      <div class="pt"><span class="n">—</span><p><strong>O importante é saber em qual faixa você está e por quê.</strong> 70% em Custos Fixos com consciência é mais saudável que 40% sem saber pra onde o dinheiro vai.</p></div>
+    </div>
+
+    <p class="close-line">Use os percentuais como uma bússola, não como uma régua. O ritmo de ajuste é sempre seu.</p>
+  </section>
+
+  <footer>
+    <span class="word">Arvo</span>
+    <span class="tag">Guia de orçamento por categoria</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
